@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="en" data-app-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0D" />
+  <title>Help Pick Noulant's Official Look</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — Apple / Linear Aesthetic (Dark default + crisp Light)
+       ===================================================================== */
+    :root {
+      --bg: #0A0A0D;
+      --bg-elev: #111116;
+      --bg-card: #14141A;
+      --bg-card-hover: #191922;
+      --bg-pill: #1C1C24;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F5F5F7;
+      --text-2: #A1A1AA;
+      --text-3: #71717A;
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-text: #60A5FA;
+      --heart: #F43F5E;
+      --heart-soft: rgba(244, 63, 94, 0.14);
+      --green: #10B981;
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --stage-dark: #0F1015;
+      --stage-light: #FFFFFF;
+      --stage-sil: #FFFFFF;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html[data-app-theme="light"] {
+      --bg: #F6F7F9;
+      --bg-elev: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #FAFAFC;
+      --bg-pill: #ECEEF2;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0F172A;
+      --text-2: #475569;
+      --text-3: #64748B;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --accent-text: #2563EB;
+      --heart: #E11D48;
+      --heart-soft: rgba(225, 29, 72, 0.10);
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --stage-dark: #11131A;
+      --stage-light: #F8FAFC;
+      --stage-sil: #FFFFFF;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       PREVIEW BANNER
+       ===================================================================== */
+    .preview-banner {
+      background: var(--amber-soft);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      padding: 7px 14px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .preview-banner.show { display: flex; }
+    .preview-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       HEADER & NAV
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3B82F6, #6366F1);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      letter-spacing: -0.04em;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      display: none;
+      font-size: 12px;
+      color: var(--text-3);
+      margin-left: 4px;
+      font-weight: 500;
+    }
+    .icon-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+    /* Segmented 3-Tab Nav */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--bg-pill);
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      height: 36px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--bg-elev);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-btn:not(.active):hover { color: var(--text); }
+
+    @media (min-width: 720px) {
+      .topbar-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 24px;
+      }
+      .brand-sub { display: inline; }
+      .tabs { width: 390px; }
+      .brand-row { flex: 1; }
+    }
+
+    /* =====================================================================
+       MAIN CONTAINER
+       ===================================================================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px calc(48px + var(--safe-bottom));
+    }
+    @media (min-width: 720px) {
+      .container { padding: 28px 24px 64px; }
+    }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* =====================================================================
+       PILL CONTROLS
+       ===================================================================== */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-pill);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pill-group::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .pill.active {
+      background: var(--bg-elev);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+    .pill:not(.active):hover { color: var(--text); }
+    .pill .cnt {
+      opacity: 0.6;
+      font-weight: 500;
+      margin-left: 3px;
+      font-size: 11px;
+    }
+
+    /* =====================================================================
+       STAGE (Shadow DOM host wrapper)
+       ===================================================================== */
+    .stage-shell {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: var(--stage-dark);
+      border: 1px solid var(--border);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .stage-shell[data-surface="light"] {
+      background: var(--stage-light);
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    .stage-shell[data-surface="sil"] {
+      background: var(--stage-sil);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    .stage-shell[data-surface="ios"] {
+      background: radial-gradient(circle at 50% 30%, rgba(59, 130, 246, 0.14), transparent 70%), var(--stage-dark);
+    }
+    html[data-app-theme="light"] .stage-shell[data-surface="ios"] {
+      background: radial-gradient(circle at 50% 30%, rgba(59, 130, 246, 0.10), transparent 70%), #E8ECF2;
+    }
+
+    .shadow-host {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Logo sizing inside stage */
+    .stage-shell.is-logo .shadow-host {
+      padding: 20px;
+    }
+    .stage-shell.is-logo .svg-direct {
+      width: 72%;
+      height: 72%;
+      max-width: 140px;
+      max-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage-shell.is-logo .svg-direct svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* iPhone App Icon Squircle */
+    .ios-squircle {
+      width: 96px;
+      height: 96px;
+      border-radius: 22.5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+    .ios-squircle.full-bleed { padding: 0; }
+    .ios-squircle .shadow-host { padding: 0 !important; width: 100%; height: 100%; }
+    .ios-squircle .svg-direct { width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; }
+    .ios-label {
+      position: absolute;
+      bottom: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-2);
+      letter-spacing: -0.01em;
+    }
+    .stage-shell[data-surface="ios"] { flex-direction: column; padding-bottom: 20px; }
+
+    /* =====================================================================
+       BATTLE MODE (TAB 1)
+       ===================================================================== */
+    .battle-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 4px auto 18px;
+    }
+    .battle-header h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 6px;
+    }
+    .battle-header p {
+      font-size: 13.5px;
+      color: var(--text-2);
+      margin: 0;
+    }
+    @media (min-width: 720px) {
+      .battle-header h2 { font-size: 28px; }
+      .battle-header p { font-size: 15px; }
+    }
+
+    .battle-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .arena {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    @media (min-width: 640px) {
+      .arena { gap: 20px; }
+    }
+    /* Stack AI/UI cards vertically on very narrow phones so mini-phones stay readable */
+    .arena.is-wide {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .arena.is-wide { grid-template-columns: 1fr 1fr; gap: 20px; }
+    }
+
+    .vs-badge {
+      position: absolute;
+      left: 50%;
+      top: 40%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-2);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      box-shadow: var(--shadow-md);
+    }
+    .arena.is-wide .vs-badge { top: 50%; }
+    @media (min-width: 640px) {
+      .vs-badge { width: 42px; height: 42px; font-size: 12px; top: 42%; }
+    }
+
+    .contender {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      min-width: 0;
+    }
+    @media (min-width: 640px) {
+      .contender { padding: 16px; gap: 14px; }
+    }
+    .contender:hover { border-color: var(--border-strong); }
+    .contender.picked {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-md);
+      transform: scale(0.985);
+    }
+    .contender .stage-shell {
+      height: 170px;
+    }
+    .arena.is-wide .contender .stage-shell {
+      height: 220px;
+    }
+    @media (min-width: 640px) {
+      .contender .stage-shell { height: 260px; }
+      .arena.is-wide .contender .stage-shell { height: 270px; }
+    }
+    .contender .ios-squircle { width: 88px; height: 88px; }
+    @media (min-width: 640px) {
+      .contender .ios-squircle { width: 120px; height: 120px; padding: 20px; }
+    }
+
+    .contender-meta {
+      min-width: 0;
+      padding: 0 2px;
+    }
+    .contender-name {
+      font-size: 13.5px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 640px) { .contender-name { font-size: 16px; } }
+    .contender-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--text-3);
+      flex-wrap: wrap;
+    }
+    .code-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg-pill);
+      color: var(--text-2);
+    }
+
+    .pick-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: background 0.15s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .pick-btn:hover { background: var(--accent-hover); }
+    .pick-btn:active { transform: scale(0.97); }
+    @media (min-width: 640px) {
+      .pick-btn { height: 48px; font-size: 15px; }
+    }
+
+    .battle-footer {
+      max-width: 820px;
+      margin: 16px auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .skip-btn {
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .skip-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .progress-box {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+      width: 0%;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kbd-hint {
+      display: none;
+      font-size: 11.5px;
+      color: var(--text-3);
+    }
+    .kbd-hint kbd {
+      font-family: var(--mono);
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 10.5px;
+    }
+    @media (min-width: 720px) { .kbd-hint { display: block; } }
+
+    /* =====================================================================
+       BROWSE ALL (TAB 2)
+       ===================================================================== */
+    .search-input {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      width: 100%;
+    }
+    .search-input::placeholder { color: var(--text-3); }
+    .browse-tools {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      width: 100%;
+    }
+    .browse-tools .pill-group { align-self: flex-start; }
+    #browseCatGroup {
+      flex-wrap: wrap;
+      border-radius: 14px;
+      overflow: visible;
+      padding: 4px;
+    }
+    @media (min-width: 780px) {
+      #browseCatGroup { flex-wrap: nowrap; border-radius: 999px; padding: 3px; }
+      .browse-tools {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+        width: auto;
+      }
+      .search-input { width: 210px; height: 34px; font-size: 12.5px; }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    }
+    @media (min-width: 980px) {
+      .grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    }
+    .grid.wide-cards {
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .grid.wide-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1020px) {
+      .grid.wide-cards { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.15s, transform 0.15s;
+      min-width: 0;
+    }
+    .card:hover { border-color: var(--border-strong); }
+    .card .stage-shell {
+      height: 148px;
+      cursor: zoom-in;
+    }
+    .card.is-wide-card .stage-shell {
+      height: 210px;
+    }
+    .card.is-wide-card {
+      grid-column: span 2;
+    }
+    @media (min-width: 640px) {
+      .card { padding: 12px; }
+      .card .stage-shell { height: 170px; }
+      .card.is-wide-card { grid-column: span 1; }
+    }
+    .card .ios-squircle { width: 82px; height: 82px; padding: 14px; }
+
+    .card-surface-toggle {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 5;
+      display: inline-flex;
+      gap: 2px;
+      background: rgba(10, 10, 14, 0.58);
+      backdrop-filter: blur(8px);
+      padding: 2px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .card-surface-toggle button {
+      width: 22px;
+      height: 20px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.65);
+      display: grid;
+      place-items: center;
+    }
+    .card-surface-toggle button.active {
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--text-3);
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+    }
+    .upvote-btn {
+      flex: 1;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+    }
+    .upvote-btn:hover { border-color: var(--border-strong); }
+    .upvote-btn:active { transform: scale(0.96); }
+    .upvote-btn.voted {
+      background: var(--heart-soft);
+      border-color: rgba(244, 63, 94, 0.38);
+      color: var(--heart);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--text-3);
+      font-size: 14px;
+    }
+
+    /* =====================================================================
+       LEADERBOARD (TAB 3)
+       ===================================================================== */
+    .podium {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: end;
+      max-width: 780px;
+      margin: 12px auto 28px;
+    }
+    @media (min-width: 640px) { .podium { gap: 18px; } }
+    .podium-slot {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-width: 0;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .podium-slot:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .podium-slot.rank-1 {
+      order: 2;
+      border-color: rgba(250, 204, 21, 0.42);
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.08), var(--bg-card) 55%);
+      padding-top: 18px;
+      padding-bottom: 16px;
+    }
+    .podium-slot.rank-2 { order: 1; }
+    .podium-slot.rank-3 { order: 3; }
+    .podium-medal { font-size: 24px; line-height: 1; }
+    .podium-slot.rank-1 .podium-medal { font-size: 30px; }
+    .podium-thumb {
+      width: 100%;
+      height: 86px;
+    }
+    .podium-slot.rank-1 .podium-thumb { height: 112px; }
+    .podium-slot.is-logo .stage-shell .shadow-host { padding: 10px; }
+    .podium-name {
+      font-size: 12px;
+      font-weight: 700;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 640px) { .podium-name { font-size: 14px; } }
+    .podium-stat {
+      font-size: 11px;
+      color: var(--text-2);
+      font-weight: 600;
+    }
+    .podium-stat strong { color: var(--text); }
+
+    .rank-list {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .rank-row {
+      display: grid;
+      grid-template-columns: 36px 52px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .rank-row:last-child { border-bottom: none; }
+    .rank-row:hover { background: var(--bg-card-hover); }
+    .rank-num {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-3);
+      text-align: center;
+    }
+    .rank-row.top .rank-num { color: var(--text); font-size: 16px; }
+    .rank-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--stage-dark);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+    .rank-thumb svg { width: 100%; height: 100%; }
+    .rank-info { min-width: 0; }
+    .rank-title {
+      font-size: 13.5px;
+      font-weight: 650;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rank-meta {
+      font-size: 11px;
+      color: var(--text-3);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rank-metrics {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .rank-score {
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+    .rank-wr {
+      font-size: 11px;
+      color: var(--text-2);
+      font-family: var(--mono);
+    }
+
+    /* =====================================================================
+       MODAL / LIGHTBOX
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+    .modal-desc { font-size: 13px; color: var(--text-2); margin: 4px 0 0; line-height: 1.45; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-pill);
+      color: var(--text-2);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { color: var(--text); }
+    .modal-stage { height: 280px; }
+    .modal-stage .ios-squircle { width: 132px; height: 132px; padding: 22px; }
+    .modal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Share Picks Card (Shown on Results tab when running in standalone/WhatsApp mode) */
+    .share-banner {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.14), rgba(59, 130, 246, 0.12));
+      border: 1px solid rgba(37, 211, 102, 0.30);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      text-align: center;
+    }
+    .share-banner.show { display: flex; }
+    .share-banner h3 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .share-banner p { margin: 3px 0 0; font-size: 12.5px; color: var(--text-2); }
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      width: 100%;
+    }
+    .wa-btn {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: #25D366;
+      color: #062814;
+      font-size: 13.5px;
+      font-weight: 750;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .wa-btn:hover { filter: brightness(1.06); }
+    .wa-btn:active { transform: scale(0.97); }
+    .copy-picks-btn {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .copy-picks-btn:hover { border-color: var(--accent); }
+    .done-cta {
+      display: none;
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      text-align: center;
+      gap: 10px;
+      flex-direction: column;
+      align-items: center;
+    }
+    .done-cta.show { display: flex; }
+    .done-cta span { font-size: 13px; font-weight: 600; color: var(--text); }
+
+    /* =====================================================================
+       TOAST
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + var(--safe-bottom));
+      transform: translate(-50%, 20px);
+      z-index: 120;
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 650;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <!-- Preview mode notice when Supabase keys are not yet configured -->
+  <div id="previewBanner" class="preview-banner">
+    <span class="preview-dot"></span>
+    <span>Preview Mode — Add Supabase keys to sync votes across friends</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand-title-wrap">
+          <div class="brand-badge">N</div>
+          <h1 class="brand-title">Help Pick Noulant's Official Look</h1>
+          <span class="brand-sub" id="totalCountLabel">128 concepts</span>
+        </div>
+        <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark or light theme">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">Light</span>
+        </button>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Main sections">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="battle">⚔️ Battle</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="browse">🎨 Browse All</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="leaderboard" id="lbTabBtn">🏆 Leaderboard</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: BATTLE MODE ==================== -->
+    <section id="view-battle" class="view active" role="tabpanel">
+      <div class="battle-header">
+        <h2>Which one feels more Noulant?</h2>
+        <p>Tap your favorite to instantly deal the next matchup. Vote on as many as you like!</p>
+      </div>
+
+      <div class="battle-controls">
+        <div class="pill-group" id="battlePoolGroup">
+          <button class="pill active" data-pool="logos">Logos <span class="cnt" id="cntLogos"></span></button>
+          <button class="pill" data-pool="ai">AI Orbs <span class="cnt" id="cntAi"></span></button>
+          <button class="pill" data-pool="ui">UI Motion <span class="cnt" id="cntUi"></span></button>
+        </div>
+        <div class="pill-group" id="battleSurfaceGroup">
+          <button class="pill active" data-bsurf="stage">Live</button>
+          <button class="pill" data-bsurf="ios">iPhone App Icon</button>
+          <button class="pill" data-bsurf="sil">Black Silhouette</button>
+        </div>
+        <div class="pill-group" id="battleAiStateGroup" style="display:none;">
+          <button class="pill" data-aistate="idle">Idle</button>
+          <button class="pill" data-aistate="listening">Listening</button>
+          <button class="pill active" data-aistate="thinking">Thinking</button>
+          <button class="pill" data-aistate="responding">Speaking</button>
+        </div>
+      </div>
+
+      <div class="arena" id="battleArena">
+        <div class="vs-badge">VS</div>
+        <article class="contender" id="contenderLeft"></article>
+        <article class="contender" id="contenderRight"></article>
+      </div>
+
+      <div class="battle-footer">
+        <button class="skip-btn" id="skipBtn">Skip / Both Mid →</button>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span id="matchupCounter">0 matchups voted</span>
+            <span id="matchupGoal">Goal: 15</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="matchupProgress"></div>
+          </div>
+        </div>
+        <div class="done-cta" id="doneCta">
+          <span>Nice! Ready to send your top picks?</span>
+          <div class="share-actions">
+            <button class="wa-btn" type="button" id="battleWaBtn">Send on WhatsApp</button>
+            <button class="copy-picks-btn" type="button" id="battleSeeBtn">See My Top Picks</button>
+          </div>
+        </div>
+        <div class="kbd-hint">Tip: Press <kbd>←</kbd> or <kbd>→</kbd> to pick, <kbd>↓</kbd> to skip</div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BROWSE ALL ==================== -->
+    <section id="view-browse" class="view" role="tabpanel">
+      <div class="controls-row">
+        <div class="pill-group" id="browseCatGroup">
+          <button class="pill active" data-cat="all">All <span class="cnt" id="bCntAll"></span></button>
+          <button class="pill" data-cat="symbol">Standalone Symbols <span class="cnt" id="bCntSym"></span></button>
+          <button class="pill" data-cat="n">N Logos <span class="cnt" id="bCntN"></span></button>
+          <button class="pill" data-cat="ai">AI Orbs <span class="cnt" id="bCntAi"></span></button>
+          <button class="pill" data-cat="ui">UI Animations <span class="cnt" id="bCntUi"></span></button>
+        </div>
+
+        <div class="browse-tools">
+          <div class="pill-group" id="browseSurfaceGroup">
+            <button class="pill active" data-surf="dark">Dark</button>
+            <button class="pill" data-surf="light">Light</button>
+            <button class="pill" data-surf="sil">Silhouette</button>
+            <button class="pill" data-surf="ios">iOS Icon</button>
+          </div>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search name, ID, batch…" />
+        </div>
+      </div>
+
+      <div class="grid" id="browseGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: LEADERBOARD ==================== -->
+    <section id="view-leaderboard" class="view" role="tabpanel">
+      <div class="share-banner" id="shareBanner">
+        <div>
+          <h3>Send your top picks back!</h3>
+          <p>Tap once to share your #1–#5 logos, AI orbs, and UI animations on WhatsApp.</p>
+        </div>
+        <div class="share-actions">
+          <button class="wa-btn" type="button" id="lbWaBtn">Send on WhatsApp</button>
+          <button class="copy-picks-btn" type="button" id="lbCopyBtn">Copy Picks</button>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="pill-group" id="lbCatGroup">
+          <button class="pill active" data-lbcat="logos">Top Logos</button>
+          <button class="pill" data-lbcat="ai">Top AI Orbs</button>
+          <button class="pill" data-lbcat="ui">Top UI Animations</button>
+        </div>
+        <button class="icon-btn" id="refreshLbBtn">↻ Refresh Votes</button>
+      </div>
+
+      <div class="podium" id="lbPodium"></div>
+      <div class="rank-list" id="lbList"></div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <div style="min-width:0;">
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-desc" id="modalDesc"></p>
+        </div>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close preview">✕</button>
+      </div>
+      <div id="modalStageWrap"></div>
+      <div class="modal-bar">
+        <div class="pill-group" id="modalSurfaceGroup">
+          <button class="pill active" data-msurf="dark">Dark</button>
+          <button class="pill" data-msurf="light">Light</button>
+          <button class="pill" data-msurf="sil">Silhouette</button>
+          <button class="pill" data-msurf="ios">iOS</button>
+        </div>
+        <span class="code-tag" id="modalMeta"></span>
+      </div>
+      <button class="upvote-btn" id="modalUpvoteBtn" style="height:44px;font-size:14px;"></button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Catalog & Scoped Board Styles -->
+  <script src="./assets.js"></script>
+  <script>
+    // =========================================================================
+    // SUPABASE CONFIGURATION (Replace placeholders to sync votes live!)
+    // =========================================================================
+    const SUPABASE_URL = "YOUR_SUPABASE_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+    const IS_SUPABASE_CONFIGURED =
+      SUPABASE_URL.startsWith("http") &&
+      !SUPABASE_URL.includes("YOUR_SUPABASE_URL") &&
+      SUPABASE_ANON_KEY.length > 20 &&
+      !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+
+    // =========================================================================
+    // STATE & STORAGE
+    // =========================================================================
+    const ITEMS = window.NOULANT_ITEMS || [];
+    const STYLES = window.NOULANT_STYLES || {};
+    const ITEM_MAP = new Map(ITEMS.map(i => [i.id, i]));
+
+    const LS_VOTER = "noulant_voter_id_v1";
+    const LS_UPVOTED = "noulant_upvoted_v1";
+    const LS_LOCAL_VOTES = "noulant_local_votes_v1";
+    const LS_MATCHUPS = "noulant_matchups_count_v1";
+    const LS_THEME = "noulant_app_theme_v1";
+
+    function getVoterId() {
+      let id = localStorage.getItem(LS_VOTER);
+      if (!id) {
+        id = (crypto.randomUUID ? crypto.randomUUID() : "v-" + Math.random().toString(36).slice(2) + Date.now().toString(36));
+        localStorage.setItem(LS_VOTER, id);
+      }
+      return id;
+    }
+
+    const VOTER_ID = getVoterId();
+    const upvotedSet = new Set(JSON.parse(localStorage.getItem(LS_UPVOTED) || "[]"));
+    let matchupsVoted = Number(localStorage.getItem(LS_MATCHUPS) || "0");
+    let useLocalFallback = !IS_SUPABASE_CONFIGURED;
+
+    // Aggregated tallies: { [itemId]: { wins, losses, upvotes } }
+    let stats = {};
+    function resetStats() {
+      stats = {};
+      for (const item of ITEMS) stats[item.id] = { wins: 0, losses: 0, upvotes: 0 };
+    }
+    resetStats();
+
+    function getStat(id) {
+      return stats[id] || { wins: 0, losses: 0, upvotes: 0 };
+    }
+    function getTotalVotes(id) {
+      const s = getStat(id);
+      return s.wins + s.upvotes;
+    }
+    function getWinRate(id) {
+      const s = getStat(id);
+      const played = s.wins + s.losses;
+      return played > 0 ? Math.round((s.wins / played) * 100) : null;
+    }
+
+    // UI State
+    let appTheme = localStorage.getItem(LS_THEME) || "dark";
+    let activeTab = "battle";
+    let battlePool = "logos";
+    let battleSurface = "stage"; // stage | ios | sil
+    let battleAiState = "thinking";
+    let currentPair = [null, null];
+    let lastPairIds = new Set();
+    let seenCounts = new Map();
+    let battleBusy = false;
+
+    let browseCat = "all";
+    let browseSurface = appTheme; // dark | light | sil | ios
+    let searchQuery = "";
+    let lbCat = "logos";
+    let modalItem = null;
+    let modalSurface = appTheme;
+
+    // =========================================================================
+    // TOAST
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    // =========================================================================
+    // SUPABASE REST + LOCALSTORAGE FALLBACK
+    // =========================================================================
+    function loadLocalVotes() {
+      resetStats();
+      const rows = JSON.parse(localStorage.getItem(LS_LOCAL_VOTES) || "[]");
+      for (const r of rows) applyVoteRow(r);
+    }
+
+    function applyVoteRow(r) {
+      if (r.vote_type === "battle") {
+        if (stats[r.item_id]) stats[r.item_id].wins++;
+        if (r.loser_id && stats[r.loser_id]) stats[r.loser_id].losses++;
+      } else if (r.vote_type === "upvote") {
+        if (stats[r.item_id]) stats[r.item_id].upvotes++;
+      }
+    }
+
+    async function fetchAllVotes() {
+      if (useLocalFallback) {
+        loadLocalVotes();
+        return;
+      }
+      try {
+        resetStats();
+        const pageSize = 1000;
+        let from = 0;
+        while (true) {
+          const res = await fetch(
+            `${SUPABASE_URL.replace(/\/$/, "")}/rest/v1/noulant_votes?select=item_id,loser_id,vote_type`,
+            {
+              headers: {
+                apikey: SUPABASE_ANON_KEY,
+                Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                Range: `${from}-${from + pageSize - 1}`,
+              },
+            }
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const rows = await res.json();
+          for (const r of rows) applyVoteRow(r);
+          if (rows.length < pageSize) break;
+          from += pageSize;
+          if (from > 50000) break;
+        }
+      } catch (err) {
+        console.warn("Supabase fetch failed, falling back to localStorage:", err);
+        useLocalFallback = true;
+        document.getElementById("shareBanner").classList.add("show");
+        loadLocalVotes();
+      }
+    }
+
+    async function recordVote(payload) {
+      // Optimistically update in-memory tallies
+      applyVoteRow(payload);
+
+      if (useLocalFallback) {
+        const rows = JSON.parse(localStorage.getItem(LS_LOCAL_VOTES) || "[]");
+        rows.push({ ...payload, created_at: Date.now() });
+        localStorage.setItem(LS_LOCAL_VOTES, JSON.stringify(rows));
+        return true;
+      }
+      try {
+        const res = await fetch(`${SUPABASE_URL.replace(/\/$/, "")}/rest/v1/noulant_votes`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok && res.status !== 409) throw new Error(`HTTP ${res.status}`);
+        return true;
+      } catch (err) {
+        console.warn("Supabase insert failed, saving locally:", err);
+        useLocalFallback = true;
+        document.getElementById("shareBanner").classList.add("show");
+        const rows = JSON.parse(localStorage.getItem(LS_LOCAL_VOTES) || "[]");
+        rows.push({ ...payload, created_at: Date.now() });
+        localStorage.setItem(LS_LOCAL_VOTES, JSON.stringify(rows));
+        return true;
+      }
+    }
+
+    // =========================================================================
+    // SHADOW DOM RENDERER (Zero CSS / Keyframe / SVG-ID collisions)
+    // =========================================================================
+    const sheetCache = new Map();
+    const supportsAdopted =
+      typeof ShadowRoot !== "undefined" &&
+      "adoptedStyleSheets" in ShadowRoot.prototype &&
+      typeof CSSStyleSheet !== "undefined" &&
+      typeof CSSStyleSheet.prototype.replaceSync === "function";
+
+    function getBoardSheet(src) {
+      if (!STYLES[src]) return null;
+      if (sheetCache.has(src)) return sheetCache.get(src);
+      if (supportsAdopted) {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(STYLES[src]);
+        sheetCache.set(src, sheet);
+        return sheet;
+      }
+      sheetCache.set(src, STYLES[src]);
+      return STYLES[src];
+    }
+
+    function applyBoardTheme(rootEl, item, surface, aiState = "thinking") {
+      // surface: dark | light | sil | ios
+      const isIos = surface === "ios";
+      const isSil = surface === "sil";
+      const isDark = surface === "dark" || isIos;
+
+      rootEl.classList.remove("mode-brand", "mode-dark", "mode-black");
+      rootEl.removeAttribute("data-ios");
+      rootEl.setAttribute("data-motion", "loop");
+      rootEl.setAttribute("data-ai-state", aiState);
+
+      if (item.src === "kit") {
+        rootEl.setAttribute("data-theme", isSil ? "mono" : (isDark ? "dark" : "light"));
+      } else if (item.src === "v4") {
+        rootEl.setAttribute("data-theme", isSil ? "silhouette" : (isDark ? "dark" : "color"));
+      } else if (item.src === "v5") {
+        rootEl.setAttribute("data-theme", isSil ? "silhouette" : (isDark ? "dark" : "brand"));
+      } else if (item.src === "v6") {
+        rootEl.classList.add(isSil ? "mode-black" : (isDark ? "mode-dark" : "mode-brand"));
+      }
+
+      if (isIos && item.iosInvert !== false) {
+        rootEl.setAttribute("data-ios", "1");
+      }
+
+      // Sync inner AI state attributes
+      rootEl.querySelectorAll("[data-state]").forEach(el => {
+        if (["idle", "listening", "thinking", "responding"].includes(el.getAttribute("data-state"))) {
+          el.setAttribute("data-state", aiState);
+        }
+      });
+      rootEl.querySelectorAll(".ai-bound").forEach(el => {
+        el.setAttribute("data-ai", aiState);
+      });
+    }
+
+    function hydrateShadowInteractions(root, item) {
+      // Lightweight click handlers for interactive UI demos inside Shadow DOM
+      const fc = root.querySelector("#demoFlashcard");
+      if (fc) fc.addEventListener("click", (e) => { e.stopPropagation(); fc.classList.toggle("flipped"); });
+
+      const ui5Sw = root.querySelector("#ui5Switch");
+      const ui5Pill = root.querySelector("#ui5Pill");
+      if (ui5Sw && ui5Pill) {
+        ui5Sw.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const on = ui5Pill.classList.toggle("is-urgent");
+          ui5Sw.classList.toggle("on", on);
+          const t = root.querySelector("#ui5Time");
+          if (t) t.textContent = on ? "09:58" : "42 min";
+        });
+      }
+
+      const ui7Sw = root.querySelector("#ui7Switch");
+      const ui7Card = root.querySelector("#ui7Card");
+      if (ui7Sw && ui7Card) {
+        ui7Sw.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const on = ui7Card.classList.toggle("is-offline");
+          ui7Sw.classList.toggle("on", on);
+          const b = root.querySelector("#ui7Badge");
+          if (b) b.textContent = on ? "✓ Cached Locally — Ready Offline" : "● Synced to cloud";
+        });
+      }
+
+      const ui6Card = root.querySelector("#ui6Card");
+      if (ui6Card) {
+        ui6Card.addEventListener("click", (e) => {
+          e.stopPropagation();
+          ui6Card.style.transition = "transform 0.3s ease";
+          ui6Card.style.transform = "translateX(24px) rotate(4deg)";
+          setTimeout(() => { ui6Card.style.transform = ""; }, 360);
+        });
+      }
+
+      // v6 tactile tiles
+      root.querySelectorAll(".tactile-tile").forEach(tile => {
+        tile.addEventListener("click", (e) => {
+          e.stopPropagation();
+          tile.classList.toggle("is-pressed");
+        });
+      });
+
+      // v4/kit bottom nav tabs
+      const bnavItems = root.querySelectorAll(".bnav-item");
+      if (bnavItems.length) {
+        bnavItems.forEach((btn, idx) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            bnavItems.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+      }
+
+      // v4/kit vault toggle
+      const vault = root.querySelector("#vaultPill, #micro-vault");
+      if (vault) {
+        vault.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const cur = vault.getAttribute("data-state") === "offline" ? "syncing" : "offline";
+          vault.setAttribute("data-state", cur);
+        });
+      }
+
+      // kit/v4 streak bump
+      const streak = root.querySelector("#streakBadge, #micro-streak");
+      if (streak) {
+        streak.addEventListener("click", (e) => {
+          e.stopPropagation();
+          streak.classList.remove("is-bumped");
+          void streak.offsetWidth;
+          streak.classList.add("is-bumped");
+        });
+      }
+    }
+
+    function fitUiStage(shell, rootEl) {
+      // Scale down oversized mini-phone / mini-ui demos to fit comfortably inside stage
+      const target = rootEl.querySelector(".mini-phone, .mini-ui, .orb-stage > *, .micro-stage > *, .ai-stage > *");
+      if (!target) return;
+      target.style.transform = "";
+      requestAnimationFrame(() => {
+        const sw = shell.clientWidth - 20;
+        const sh = shell.clientHeight - 20;
+        const tw = target.scrollWidth || target.offsetWidth;
+        const th = target.scrollHeight || target.offsetHeight;
+        if (sw > 40 && sh > 40 && tw > 0 && th > 0) {
+          const scale = Math.min(1, sw / tw, sh / th);
+          if (scale < 0.98) {
+            target.style.transform = `scale(${scale.toFixed(3)})`;
+            target.style.transformOrigin = "center center";
+          }
+        }
+      });
+    }
+
+    function createStageShell(item, surface, opts = {}) {
+      const isLogo = item.cat === "symbol" || item.cat === "n";
+      const effSurface = (!isLogo && surface === "ios") ? (appTheme === "dark" ? "dark" : "light") : surface;
+
+      const shell = document.createElement("div");
+      shell.className = `stage-shell ${isLogo ? "is-logo" : "is-motion"} ${opts.extraClass || ""}`;
+      shell.dataset.surface = effSurface;
+      shell.dataset.itemId = item.id;
+
+      shell._mount = () => {
+        if (shell._mounted) return;
+        shell._mounted = true;
+        renderStageContent(shell, item, shell.dataset.surface, opts.aiState || battleAiState);
+      };
+      shell._setSurface = (newSurf) => {
+        const s = (!isLogo && newSurf === "ios") ? (appTheme === "dark" ? "dark" : "light") : newSurf;
+        shell.dataset.surface = s;
+        if (shell._mounted) renderStageContent(shell, item, s, opts.aiState || battleAiState);
+      };
+      shell._setAiState = (st) => {
+        opts.aiState = st;
+        if (shell._rootEl) applyBoardTheme(shell._rootEl, item, shell.dataset.surface, st);
+      };
+      shell._setPaused = (paused) => {
+        if (shell._rootEl) shell._rootEl.classList.toggle("is-paused", paused);
+      };
+
+      if (!opts.lazy) shell._mount();
+      return shell;
+    }
+
+    function renderStageContent(shell, item, surface, aiState) {
+      // Preserve any overlay toggle buttons
+      const overlays = [...shell.querySelectorAll(":scope > .card-surface-toggle")];
+      shell.innerHTML = "";
+      overlays.forEach(o => shell.appendChild(o));
+      shell._rootEl = null;
+
+      const isIos = surface === "ios" && (item.cat === "symbol" || item.cat === "n");
+      let container = shell;
+      if (isIos) {
+        const sq = document.createElement("div");
+        sq.className = `ios-squircle ${item.fullBleed ? "full-bleed" : ""}`;
+        sq.style.background = item.iosBg || "#0F172A";
+        shell.appendChild(sq);
+        const lbl = document.createElement("span");
+        lbl.className = "ios-label";
+        lbl.textContent = "Noulant";
+        shell.appendChild(lbl);
+        container = sq;
+      }
+
+      if (item.render.kind === "svg3") {
+        const wrap = document.createElement("div");
+        wrap.className = "svg-direct";
+        const key = isIos ? "ios" : (surface === "sil" ? "mono" : (surface === "light" ? "light" : "dark"));
+        wrap.innerHTML = item.render[key] || item.render.light;
+        container.appendChild(wrap);
+        return;
+      }
+
+      // Shadow DOM isolated stage for CSS-animated boards (kit, v4, v5, v6)
+      const host = document.createElement("div");
+      host.className = "shadow-host";
+      const shadow = host.attachShadow({ mode: "open" });
+
+      const sheet = getBoardSheet(item.src);
+      if (sheet) {
+        if (supportsAdopted) {
+          shadow.adoptedStyleSheets = [sheet];
+        } else {
+          const st = document.createElement("style");
+          st.textContent = sheet;
+          shadow.appendChild(st);
+        }
+      }
+
+      const rootEl = document.createElement("div");
+      rootEl.className = "board-root";
+      rootEl.innerHTML = item.render.html;
+      applyBoardTheme(rootEl, item, surface, aiState);
+      shadow.appendChild(rootEl);
+      container.appendChild(host);
+      shell._rootEl = rootEl;
+
+      if (item.cat === "ui" || item.cat === "ai") {
+        hydrateShadowInteractions(shadow, item);
+        fitUiStage(shell, rootEl);
+      }
+    }
+
+    // =========================================================================
+    // INTERSECTION OBSERVER (Lazy mount + pause off-screen animations)
+    // =========================================================================
+    const stageObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const shell = entry.target;
+          if (entry.isIntersecting) {
+            if (shell._mount) shell._mount();
+            if (shell._setPaused) shell._setPaused(false);
+          } else if (shell._setPaused) {
+            shell._setPaused(true);
+          }
+        }
+      },
+      { rootMargin: "320px 0px" }
+    );
+
+    // =========================================================================
+    // TAB 1: BATTLE MODE
+    // =========================================================================
+    function getPoolItems(pool) {
+      if (pool === "logos") return ITEMS.filter(i => i.cat === "symbol" || i.cat === "n");
+      if (pool === "ai") return ITEMS.filter(i => i.cat === "ai");
+      if (pool === "ui") return ITEMS.filter(i => i.cat === "ui");
+      return ITEMS;
+    }
+
+    function pickNextPair() {
+      const pool = getPoolItems(battlePool);
+      if (pool.length < 2) return [pool[0] || null, null];
+
+      // Weight toward least-seen items in this session for fast variety
+      const candidates = pool.filter(i => !lastPairIds.has(i.id));
+      const list = candidates.length >= 2 ? candidates : pool.slice();
+      list.sort((a, b) => (seenCounts.get(a.id) || 0) - (seenCounts.get(b.id) || 0) + (Math.random() - 0.5) * 2.5);
+
+      const first = list[0];
+      // When in logos pool, match category (symbol vs symbol or n vs n) 75% of the time for fair head-to-head
+      let rest = list.slice(1);
+      if (battlePool === "logos" && Math.random() < 0.75) {
+        const sameCat = rest.filter(i => i.cat === first.cat);
+        if (sameCat.length) rest = sameCat;
+      }
+      const second = rest[Math.floor(Math.random() * Math.min(rest.length, 6))];
+      return Math.random() < 0.5 ? [first, second] : [second, first];
+    }
+
+    function getEffectiveBattleSurface() {
+      if (battlePool !== "logos") return appTheme;
+      if (battleSurface === "ios") return "ios";
+      if (battleSurface === "sil") return "sil";
+      return appTheme;
+    }
+
+    function renderContender(el, item, side) {
+      el.innerHTML = "";
+      el.classList.remove("picked");
+      if (!item) return;
+
+      const shell = createStageShell(item, getEffectiveBattleSurface(), { aiState: battleAiState });
+      el.appendChild(shell);
+
+      const meta = document.createElement("div");
+      meta.className = "contender-meta";
+      meta.innerHTML = `
+        <div class="contender-name" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</div>
+        <div class="contender-tags">
+          <span class="code-tag">${item.id}</span>
+          <span>${catShort(item.cat)} · ${item.batch}</span>
+        </div>
+      `;
+      el.appendChild(meta);
+
+      const btn = document.createElement("button");
+      btn.className = "pick-btn";
+      btn.textContent = "Pick This One";
+      btn.addEventListener("click", () => handleBattlePick(side));
+      el.appendChild(btn);
+
+      // Allow tapping the logo stage itself on mobile for fast voting (only for non-interactive logos)
+      if (item.cat === "symbol" || item.cat === "n") {
+        shell.style.cursor = "pointer";
+        shell.addEventListener("click", () => handleBattlePick(side));
+      }
+    }
+
+    function dealBattle() {
+      battleBusy = false;
+      const arena = document.getElementById("battleArena");
+      arena.classList.toggle("is-wide", battlePool !== "logos");
+
+      document.getElementById("battleSurfaceGroup").style.display = battlePool === "logos" ? "inline-flex" : "none";
+      document.getElementById("battleAiStateGroup").style.display = battlePool === "ai" ? "inline-flex" : "none";
+
+      currentPair = pickNextPair();
+      lastPairIds = new Set(currentPair.filter(Boolean).map(i => i.id));
+      currentPair.forEach(i => { if (i) seenCounts.set(i.id, (seenCounts.get(i.id) || 0) + 1); });
+
+      renderContender(document.getElementById("contenderLeft"), currentPair[0], 0);
+      renderContender(document.getElementById("contenderRight"), currentPair[1], 1);
+      updateMatchupProgress();
+    }
+
+    async function handleBattlePick(side) {
+      if (battleBusy || !currentPair[0] || !currentPair[1]) return;
+      battleBusy = true;
+      const winner = currentPair[side];
+      const loser = currentPair[1 - side];
+      const cardEl = document.getElementById(side === 0 ? "contenderLeft" : "contenderRight");
+      cardEl.classList.add("picked");
+
+      matchupsVoted++;
+      localStorage.setItem(LS_MATCHUPS, String(matchupsVoted));
+      updateMatchupProgress();
+
+      // Fire & forget optimistic record
+      recordVote({
+        item_id: winner.id,
+        loser_id: loser.id,
+        vote_type: "battle",
+        voter_id: VOTER_ID,
+      });
+
+      if (matchupsVoted === 10) showToast("🔥 10 matchups done!");
+      else if (matchupsVoted === 15) showToast("🎉 15 matchups done — ready to share!");
+      else if (matchupsVoted > 15 && matchupsVoted % 20 === 0) showToast(`🏆 ${matchupsVoted} matchups voted!`);
+
+      setTimeout(() => dealBattle(), 190);
+    }
+
+    function updateMatchupProgress() {
+      const counter = document.getElementById("matchupCounter");
+      const goalEl = document.getElementById("matchupGoal");
+      const fill = document.getElementById("matchupProgress");
+      counter.textContent = `${matchupsVoted} matchup${matchupsVoted === 1 ? "" : "s"} voted`;
+      const goal = matchupsVoted < 15 ? 15 : (matchupsVoted < 30 ? 30 : 60);
+      goalEl.textContent = matchupsVoted >= 60 ? "Super voter 🏆" : `Goal: ${goal}`;
+      fill.style.width = `${Math.min(100, (matchupsVoted / goal) * 100)}%`;
+      const cta = document.getElementById("doneCta");
+      if (cta) cta.classList.toggle("show", matchupsVoted >= 10);
+    }
+
+    // =========================================================================
+    // TAB 2: BROWSE ALL
+    // =========================================================================
+    let browseRenderedOnce = false;
+    function renderBrowse() {
+      const grid = document.getElementById("browseGrid");
+      // Disconnect old observers cleanly
+      stageObserver.disconnect();
+      grid.innerHTML = "";
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = ITEMS.filter(item => {
+        if (browseCat !== "all" && item.cat !== browseCat) return false;
+        if (q) {
+          const hay = `${item.title} ${item.id} ${item.batch} ${item.desc || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      grid.classList.toggle("wide-cards", browseCat === "ai" || browseCat === "ui");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">No concepts match "${escapeHtml(searchQuery)}".</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const item of filtered) {
+        const isWide = item.cat === "ui" || item.cat === "ai";
+        const card = document.createElement("article");
+        card.className = `card ${isWide ? "is-wide-card" : ""}`;
+        card.dataset.id = item.id;
+
+        const shell = createStageShell(item, browseSurface, { lazy: true });
+
+        // Compact per-card L / D / ◼ toggle
+        const surfToggle = document.createElement("div");
+        surfToggle.className = "card-surface-toggle";
+        surfToggle.innerHTML = `
+          <button type="button" data-cs="light" title="Light">L</button>
+          <button type="button" data-cs="dark" title="Dark">D</button>
+          <button type="button" data-cs="sil" title="Silhouette">◼</button>
+        `;
+        const syncCardToggle = (s) => {
+          surfToggle.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.cs === s));
+        };
+        syncCardToggle(shell.dataset.surface);
+        surfToggle.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          e.stopPropagation();
+          shell._setSurface(b.dataset.cs);
+          syncCardToggle(b.dataset.cs);
+        });
+        shell.appendChild(surfToggle);
+
+        shell.addEventListener("click", () => openModal(item, shell.dataset.surface));
+        card.appendChild(shell);
+        stageObserver.observe(shell);
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.title = item.title;
+        title.textContent = item.title;
+        card.appendChild(title);
+
+        const sub = document.createElement("div");
+        sub.className = "card-sub";
+        sub.innerHTML = `<span class="code-tag">${item.id}</span><span>${item.batch}</span>`;
+        card.appendChild(sub);
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+        const upBtn = document.createElement("button");
+        upBtn.className = `upvote-btn ${upvotedSet.has(item.id) ? "voted" : ""}`;
+        upBtn.dataset.upvoteId = item.id;
+        upBtn.innerHTML = upvoteLabel(item.id);
+        upBtn.addEventListener("click", () => handleUpvote(item.id));
+        actions.appendChild(upBtn);
+        card.appendChild(actions);
+
+        frag.appendChild(card);
+      }
+      grid.appendChild(frag);
+      browseRenderedOnce = true;
+    }
+
+    function upvoteLabel(id) {
+      const voted = upvotedSet.has(id);
+      const cnt = getStat(id).upvotes;
+      const heartSvg = voted
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`
+        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+      return `${heartSvg}<span>${voted ? "Voted" : "Upvote"}${cnt > 0 ? ` · ${cnt}` : ""}</span>`;
+    }
+
+    function refreshUpvoteButtons(id) {
+      document.querySelectorAll(`[data-upvote-id="${id}"]`).forEach(btn => {
+        btn.classList.toggle("voted", upvotedSet.has(id));
+        btn.innerHTML = upvoteLabel(id);
+      });
+      if (modalItem && modalItem.id === id) {
+        const mb = document.getElementById("modalUpvoteBtn");
+        mb.classList.toggle("voted", upvotedSet.has(id));
+        mb.innerHTML = upvoteLabel(id);
+      }
+    }
+
+    async function handleUpvote(id) {
+      if (upvotedSet.has(id)) {
+        showToast("You already upvoted this one ❤️");
+        return;
+      }
+      upvotedSet.add(id);
+      localStorage.setItem(LS_UPVOTED, JSON.stringify([...upvotedSet]));
+      await recordVote({
+        item_id: id,
+        loser_id: null,
+        vote_type: "upvote",
+        voter_id: VOTER_ID,
+      });
+      refreshUpvoteButtons(id);
+      showToast("❤️ Vote saved!");
+    }
+
+    // =========================================================================
+    // TAB 3: LEADERBOARD
+    // =========================================================================
+    function renderLeaderboard() {
+      const podiumEl = document.getElementById("lbPodium");
+      const listEl = document.getElementById("lbList");
+      podiumEl.innerHTML = "";
+      listEl.innerHTML = "";
+
+      const pool = getPoolItems(lbCat).slice();
+      pool.sort((a, b) => {
+        const tv = getTotalVotes(b.id) - getTotalVotes(a.id);
+        if (tv !== 0) return tv;
+        const wrA = getWinRate(a.id) ?? -1;
+        const wrB = getWinRate(b.id) ?? -1;
+        if (wrB !== wrA) return wrB - wrA;
+        return a.id.localeCompare(b.id);
+      });
+
+      const medals = ["🥇", "🥈", "🥉"];
+      const top3 = pool.slice(0, 3);
+      top3.forEach((item, idx) => {
+        const slot = document.createElement("div");
+        slot.className = `podium-slot rank-${idx + 1} ${item.cat === "symbol" || item.cat === "n" ? "is-logo" : ""}`;
+        slot.addEventListener("click", () => openModal(item, appTheme));
+
+        const medal = document.createElement("div");
+        medal.className = "podium-medal";
+        medal.textContent = medals[idx];
+        slot.appendChild(medal);
+
+        const shell = createStageShell(item, appTheme, { extraClass: "podium-thumb" });
+        slot.appendChild(shell);
+
+        const name = document.createElement("div");
+        name.className = "podium-name";
+        name.textContent = item.title;
+        slot.appendChild(name);
+
+        const total = getTotalVotes(item.id);
+        const wr = getWinRate(item.id);
+        const stat = document.createElement("div");
+        stat.className = "podium-stat";
+        stat.innerHTML = `<strong>${total}</strong> vote${total === 1 ? "" : "s"}${wr !== null ? ` · ${wr}% WR` : ""}`;
+        slot.appendChild(stat);
+
+        podiumEl.appendChild(slot);
+      });
+
+      const frag = document.createDocumentFragment();
+      pool.forEach((item, idx) => {
+        const s = getStat(item.id);
+        const total = s.wins + s.upvotes;
+        const wr = getWinRate(item.id);
+
+        const row = document.createElement("div");
+        row.className = `rank-row ${idx < 3 ? "top" : ""}`;
+        row.addEventListener("click", () => openModal(item, appTheme));
+
+        const num = document.createElement("div");
+        num.className = "rank-num";
+        num.textContent = idx < 3 ? medals[idx] : `#${idx + 1}`;
+        row.appendChild(num);
+
+        const thumb = document.createElement("div");
+        thumb.className = "rank-thumb";
+        if (item.render.kind === "svg3") {
+          thumb.innerHTML = item.render.dark || item.render.light;
+        } else {
+          // Lightweight static icon badge for animated items in long leaderboard rows
+          const shell = createStageShell(item, "dark", { lazy: idx > 15 });
+          shell.style.border = "none";
+          shell.style.borderRadius = "6px";
+          shell.style.width = "100%";
+          shell.style.height = "100%";
+          thumb.style.padding = "0";
+          thumb.appendChild(shell);
+          if (idx > 15) stageObserver.observe(shell);
+        }
+        row.appendChild(thumb);
+
+        const info = document.createElement("div");
+        info.className = "rank-info";
+        info.innerHTML = `
+          <div class="rank-title">${escapeHtml(item.title)}</div>
+          <div class="rank-meta">
+            <span class="code-tag">${item.id}</span>
+            <span>${catShort(item.cat)} · ${item.batch}</span>
+            ${s.upvotes > 0 ? `<span>· ❤️ ${s.upvotes}</span>` : ""}
+          </div>
+        `;
+        row.appendChild(info);
+
+        const metrics = document.createElement("div");
+        metrics.className = "rank-metrics";
+        metrics.innerHTML = `
+          <div class="rank-score">${total} ${total === 1 ? "vote" : "votes"}</div>
+          <div class="rank-wr">${wr !== null ? `${wr}% (${s.wins}W-${s.losses}L)` : "No battles yet"}</div>
+        `;
+        row.appendChild(metrics);
+
+        frag.appendChild(row);
+      });
+      listEl.appendChild(frag);
+    }
+
+    // =========================================================================
+    // MODAL / LIGHTBOX
+    // =========================================================================
+    function openModal(item, surface) {
+      modalItem = item;
+      const isLogo = item.cat === "symbol" || item.cat === "n";
+      modalSurface = (!isLogo && surface === "ios") ? appTheme : (surface || appTheme);
+
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalDesc").textContent = item.desc || `${catShort(item.cat)} from ${item.batch}.`;
+      document.getElementById("modalMeta").textContent = `${item.id} · ${item.batch}`;
+
+      const iosBtn = document.querySelector('#modalSurfaceGroup [data-msurf="ios"]');
+      iosBtn.style.display = isLogo ? "" : "none";
+      document.querySelectorAll("#modalSurfaceGroup .pill").forEach(p =>
+        p.classList.toggle("active", p.dataset.msurf === modalSurface)
+      );
+
+      const wrap = document.getElementById("modalStageWrap");
+      wrap.innerHTML = "";
+      const shell = createStageShell(item, modalSurface, { extraClass: "modal-stage" });
+      wrap.appendChild(shell);
+
+      const upBtn = document.getElementById("modalUpvoteBtn");
+      upBtn.classList.toggle("voted", upvotedSet.has(item.id));
+      upBtn.innerHTML = upvoteLabel(item.id);
+      upBtn.onclick = () => handleUpvote(item.id);
+
+      const bd = document.getElementById("modalBackdrop");
+      bd.classList.add("open");
+      bd.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      const bd = document.getElementById("modalBackdrop");
+      bd.classList.remove("open");
+      bd.setAttribute("aria-hidden", "true");
+      document.getElementById("modalStageWrap").innerHTML = "";
+      modalItem = null;
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function catShort(cat) {
+      return cat === "symbol" ? "Symbol" : cat === "n" ? "N Logo" : cat === "ai" ? "AI Orb" : "UI Motion";
+    }
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function applyAppTheme(theme) {
+      appTheme = theme;
+      localStorage.setItem(LS_THEME, theme);
+      document.documentElement.setAttribute("data-app-theme", theme);
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#0A0A0D" : "#F6F7F9");
+      document.getElementById("themeIcon").textContent = theme === "dark" ? "☀️" : "🌙";
+      document.getElementById("themeText").textContent = theme === "dark" ? "Light" : "Dark";
+
+      // Update live battle surfaces if on "Live"
+      if (battleSurface === "stage" || battlePool !== "logos") {
+        document.querySelectorAll("#battleArena .stage-shell").forEach(s => s._setSurface && s._setSurface(theme));
+      }
+      if (activeTab === "leaderboard") renderLeaderboard();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${tab}`));
+
+      if (tab === "browse") {
+        if (!browseRenderedOnce) renderBrowse();
+      } else if (tab === "leaderboard") {
+        renderLeaderboard();
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    // =========================================================================
+    // WIRE EVENTS & INIT
+    // =========================================================================
+    function initCounts() {
+      const sym = ITEMS.filter(i => i.cat === "symbol").length;
+      const n = ITEMS.filter(i => i.cat === "n").length;
+      const ai = ITEMS.filter(i => i.cat === "ai").length;
+      const ui = ITEMS.filter(i => i.cat === "ui").length;
+      document.getElementById("totalCountLabel").textContent = `${ITEMS.length} concepts`;
+      document.getElementById("cntLogos").textContent = sym + n;
+      document.getElementById("cntAi").textContent = ai;
+      document.getElementById("cntUi").textContent = ui;
+      document.getElementById("bCntAll").textContent = ITEMS.length;
+      document.getElementById("bCntSym").textContent = sym;
+      document.getElementById("bCntN").textContent = n;
+      document.getElementById("bCntAi").textContent = ai;
+      document.getElementById("bCntUi").textContent = ui;
+    }
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      applyAppTheme(appTheme === "dark" ? "light" : "dark");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => switchTab(b.dataset.tab));
+    });
+
+    // Battle controls
+    document.getElementById("battlePoolGroup").addEventListener("click", (e) => {
+      const p = e.target.closest(".pill");
+      if (!p) return;
+      battlePool = p.dataset.pool;
+      document.querySelectorAll("#battlePoolGroup .pill").forEach(x => x.classList.toggle("active", x === p));
+      dealBattle();
+    });
+
+    document.getElementById("battleSurfaceGroup").addEventListener("click", (e) => {
+      const p = e.target.closest(".pill");
+      if (!p) return;
+      battleSurface = p.dataset.bsurf;
+      document.querySelectorAll("#battleSurfaceGroup .pill").forEach(x => x.classList.toggle("active", x === p));
+      const eff = getEffectiveBattleSurface();
+      document.querySelectorAll("#battleArena .stage-shell").forEach(s => s._setSurface && s._setSurface(eff));
+    });
+
+    document.getElementById("battleAiStateGroup").addEventListener("click", (e) => {
+      const p = e.target.closest(".pill");
+      if (!p) return;
+      battleAiState = p.dataset.aistate;
+      document.querySelectorAll("#battleAiStateGroup .pill").forEach(x => x.classList.toggle("active", x === p));
+      document.querySelectorAll("#battleArena .stage-shell").forEach(s => s._setAiState && s._setAiState(battleAiState));
+    });
+
+    document.getElementById("skipBtn").addEventListener("click", () => dealBattle());
+
+    // Keyboard shortcuts for Battle Mode
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("modalBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      if (activeTab !== "battle" || e.target.tagName === "INPUT") return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); handleBattlePick(0); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); handleBattlePick(1); }
+      else if (e.key === "ArrowDown" || e.key === " ") { e.preventDefault(); dealBattle(); }
+    });
+
+    // Browse controls
+    document.getElementById("browseCatGroup").addEventListener("click", (e) => {
+      const p = e.target.closest(".pill");
+      if (!p) return;
+      browseCat = p.dataset.cat;
+      document.querySelectorAll("#browseCatGroup .pill").forEach(x => x.classList.toggle("active", x === p));
+      renderBrowse();
+    });
+
+    document.getElementById("browseSurfaceGroup").addEventListener("click", (e) => {
+      const p = e.target.closest(".pill");
+      if (!p) return;
+      browseSurface = p.dataset.surf;
+      document.querySelectorAll("#browseSurfaceGroup .pill").forEach(x => x.classList.toggle("active", x === p));
+      document.querySelectorAll("#browseGrid .stage-shell").forEach(s => s._setSurface && s._setSurface(browseSurface));
+      document.querySelectorAll("#browseGrid .card-surface-toggle").forEach(t => {
+        t.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.cs === browseSurface));
+      });
+    });
+
+    let searchTimer = null;
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        searchQuery = e.target.value;
+        renderBrowse();
+      }, 150);
+    });
+
+    // Leaderboard controls
+    document.getElementById("lbCatGroup").addEventListener("click", (e) => {
+      const p = e.target.closest(".pill");
+      if (!p) return;
+      lbCat = p.dataset.lbcat;
+      document.querySelectorAll("#lbCatGroup .pill").forEach(x => x.classList.toggle("active", x === p));
+      renderLeaderboard();
+    });
+
+    document.getElementById("refreshLbBtn").addEventListener("click", async () => {
+      await fetchAllVotes();
+      renderLeaderboard();
+      showToast(useLocalFallback ? "Updated local votes" : "Synced live votes");
+    });
+
+    // Modal controls
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.getElementById("modalSurfaceGroup").addEventListener("click", (e) => {
+      const p = e.target.closest(".pill");
+      if (!p || !modalItem) return;
+      modalSurface = p.dataset.msurf;
+      document.querySelectorAll("#modalSurfaceGroup .pill").forEach(x => x.classList.toggle("active", x === p));
+      const shell = document.querySelector("#modalStageWrap .stage-shell");
+      if (shell && shell._setSurface) shell._setSurface(modalSurface);
+    });
+
+    function buildShareText() {
+      const topFor = (pool, label, limit = 5) => {
+        const list = getPoolItems(pool)
+          .filter(i => getTotalVotes(i.id) > 0)
+          .sort((a, b) => (getTotalVotes(b.id) - getTotalVotes(a.id)) || ((getWinRate(b.id) ?? -1) - (getWinRate(a.id) ?? -1)))
+          .slice(0, limit);
+        if (!list.length) return "";
+        const medals = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"];
+        return `${label}:\n` + list.map((i, idx) => `${medals[idx]} ${i.title} (${i.id})`).join("\n");
+      };
+      const sections = [
+        topFor("logos", "Logos", 5),
+        topFor("ai", "AI Orbs", 3),
+        topFor("ui", "UI Animations", 3),
+      ].filter(Boolean);
+      if (!sections.length) {
+        return `Check out the Noulant logo & animation poll: ${location.href}`;
+      }
+      return `My top Noulant picks (${matchupsVoted} battles, ${upvotedSet.size} hearts):\n\n${sections.join("\n\n")}\n\nVote here: ${location.href}`;
+    }
+
+    function shareOnWhatsApp() {
+      const text = buildShareText();
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+
+    async function copyPicks() {
+      const text = buildShareText();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("✓ Picks copied — paste in WhatsApp!");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("✓ Picks copied!");
+      }
+    }
+
+    document.getElementById("battleWaBtn").addEventListener("click", shareOnWhatsApp);
+    document.getElementById("battleSeeBtn").addEventListener("click", () => switchTab("leaderboard"));
+    document.getElementById("lbWaBtn").addEventListener("click", shareOnWhatsApp);
+    document.getElementById("lbCopyBtn").addEventListener("click", copyPicks);
+
+    // Boot
+    (async function boot() {
+      if (useLocalFallback) {
+        document.getElementById("shareBanner").classList.add("show");
+        document.getElementById("lbTabBtn").textContent = "🏆 My Picks";
+        document.getElementById("refreshLbBtn").style.display = "none";
+      }
+      applyAppTheme(appTheme);
+      document.querySelectorAll("#browseSurfaceGroup .pill").forEach(x => x.classList.toggle("active", x.dataset.surf === browseSurface));
+      initCounts();
+      await fetchAllVotes();
+      dealBattle();
+    })();
+  </script>
+</body>
+</html>
