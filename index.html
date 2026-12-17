@@ -1236,8 +1236,8 @@
     // =========================================================================
     // SUPABASE CONFIGURATION (Replace placeholders to sync votes live!)
     // =========================================================================
-    const SUPABASE_URL = "YOUR_SUPABASE_URL";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const SUPABASE_URL = "https://lclzsdwnzzqxhqvinbgs.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_EAn6fe0CmlFIo0cSTVg-8g_C7TQCPrQ";
 
     const IS_SUPABASE_CONFIGURED =
       SUPABASE_URL.startsWith("http") &&
@@ -1356,7 +1356,6 @@
             {
               headers: {
                 apikey: SUPABASE_ANON_KEY,
-                Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
                 Range: `${from}-${from + pageSize - 1}`,
               },
             }
@@ -1392,7 +1391,6 @@
           headers: {
             "Content-Type": "application/json",
             apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
             Prefer: "return=minimal",
           },
           body: JSON.stringify(payload),
@@ -2115,6 +2113,9 @@
         if (!browseRenderedOnce) renderBrowse();
       } else if (tab === "leaderboard") {
         renderLeaderboard();
+        if (!useLocalFallback) {
+          fetchAllVotes().then(() => renderLeaderboard());
+        }
       }
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -2297,6 +2298,8 @@
         document.getElementById("shareBanner").classList.add("show");
         document.getElementById("lbTabBtn").textContent = "🏆 My Picks";
         document.getElementById("refreshLbBtn").style.display = "none";
+      } else {
+        document.getElementById("battleSeeBtn").textContent = "See Live Leaderboard";
       }
       applyAppTheme(appTheme);
       document.querySelectorAll("#browseSurfaceGroup .pill").forEach(x => x.classList.toggle("active", x.dataset.surf === browseSurface));
