@@ -1195,7 +1195,14 @@
           <button class="pill" data-lbcat="ai">Top AI Orbs</button>
           <button class="pill" data-lbcat="ui">Top UI Animations</button>
         </div>
-        <button class="icon-btn" id="refreshLbBtn">↻ Refresh Votes</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="pill-group" id="lbSortGroup">
+            <button class="pill active" data-lbsort="overall">Overall</button>
+            <button class="pill" data-lbsort="hearts">Most ❤️</button>
+            <button class="pill" data-lbsort="winrate">Battle Win %</button>
+          </div>
+          <button class="icon-btn" id="refreshLbBtn">↻ Refresh Votes</button>
+        </div>
       </div>
 
       <div class="podium" id="lbPodium"></div>
@@ -1257,6 +1264,7 @@
     const LS_LOCAL_VOTES = "noulant_local_votes_v1";
     const LS_MATCHUPS = "noulant_matchups_count_v1";
     const LS_THEME = "noulant_app_theme_v1";
+    const LS_BATTLED = "noulant_battled_ids_v1";
 
     function getVoterId() {
       let id = localStorage.getItem(LS_VOTER);
@@ -1269,6 +1277,7 @@
 
     const VOTER_ID = getVoterId();
     const upvotedSet = new Set(JSON.parse(localStorage.getItem(LS_UPVOTED) || "[]"));
+    const battledSet = new Set(JSON.parse(localStorage.getItem(LS_BATTLED) || "[]"));
     let matchupsVoted = Number(localStorage.getItem(LS_MATCHUPS) || "0");
     let useLocalFallback = !IS_SUPABASE_CONFIGURED;
 
@@ -1308,6 +1317,7 @@
     let browseSurface = appTheme; // dark | light | sil | ios
     let searchQuery = "";
     let lbCat = "logos";
+    let lbSort = "overall"; // overall | hearts | winrate
     let modalItem = null;
     let modalSurface = appTheme;
 
@@ -1691,9 +1701,16 @@
       const pool = getPoolItems(battlePool);
       if (pool.length < 2) return [pool[0] || null, null];
 
-      // Weight toward least-seen items in this session for fast variety
-      const candidates = pool.filter(i => !lastPairIds.has(i.id));
-      const list = candidates.length >= 2 ? candidates : pool.slice();
+      // Prefer items this person hasn't battled yet in this browser (no repeats until pool is exhausted)
+      let unbattled = pool.filter(i => !battledSet.has(i.id) && !lastPairIds.has(i.id));
+      if (unbattled.length < 2) {
+        // Reset battled tracking for this pool only once all items have been seen
+        pool.forEach(i => battledSet.delete(i.id));
+        localStorage.setItem(LS_BATTLED, JSON.stringify([...battledSet]));
+        unbattled = pool.filter(i => !lastPairIds.has(i.id));
+      }
+
+      const list = unbattled.length >= 2 ? unbattled : pool.slice();
       list.sort((a, b) => (seenCounts.get(a.id) || 0) - (seenCounts.get(b.id) || 0) + (Math.random() - 0.5) * 2.5);
 
       const first = list[0];
@@ -1773,6 +1790,9 @@
 
       matchupsVoted++;
       localStorage.setItem(LS_MATCHUPS, String(matchupsVoted));
+      battledSet.add(winner.id);
+      battledSet.add(loser.id);
+      localStorage.setItem(LS_BATTLED, JSON.stringify([...battledSet]));
       updateMatchupProgress();
 
       // Fire & forget optimistic record
@@ -1939,10 +1959,20 @@
 
       const pool = getPoolItems(lbCat).slice();
       pool.sort((a, b) => {
-        const tv = getTotalVotes(b.id) - getTotalVotes(a.id);
-        if (tv !== 0) return tv;
+        const sA = getStat(a.id);
+        const sB = getStat(b.id);
         const wrA = getWinRate(a.id) ?? -1;
         const wrB = getWinRate(b.id) ?? -1;
+        if (lbSort === "hearts") {
+          return (sB.upvotes - sA.upvotes) || (sB.wins - sA.wins) || (wrB - wrA) || a.id.localeCompare(b.id);
+        }
+        if (lbSort === "winrate") {
+          const playedA = sA.wins + sA.losses;
+          const playedB = sB.wins + sB.losses;
+          return (wrB - wrA) || (sB.wins - sA.wins) || (playedB - playedA) || (sB.upvotes - sA.upvotes) || a.id.localeCompare(b.id);
+        }
+        const tv = getTotalVotes(b.id) - getTotalVotes(a.id);
+        if (tv !== 0) return tv;
         if (wrB !== wrA) return wrB - wrA;
         return a.id.localeCompare(b.id);
       });
@@ -1967,11 +1997,18 @@
         name.textContent = item.title;
         slot.appendChild(name);
 
-        const total = getTotalVotes(item.id);
+        const s = getStat(item.id);
+        const total = s.wins + s.upvotes;
         const wr = getWinRate(item.id);
         const stat = document.createElement("div");
         stat.className = "podium-stat";
-        stat.innerHTML = `<strong>${total}</strong> vote${total === 1 ? "" : "s"}${wr !== null ? ` · ${wr}% WR` : ""}`;
+        if (lbSort === "hearts") {
+          stat.innerHTML = `<strong>❤️ ${s.upvotes}</strong>${wr !== null ? ` · ${wr}% WR` : ""}`;
+        } else if (lbSort === "winrate") {
+          stat.innerHTML = wr !== null ? `<strong>${wr}% WR</strong> (${s.wins}W-${s.losses}L)` : `<strong>No battles</strong>`;
+        } else {
+          stat.innerHTML = `<strong>${total}</strong> pts · ${s.upvotes} ❤️${wr !== null ? ` · ${wr}%` : ""}`;
+        }
         slot.appendChild(stat);
 
         podiumEl.appendChild(slot);
@@ -2023,9 +2060,17 @@
 
         const metrics = document.createElement("div");
         metrics.className = "rank-metrics";
+        const primaryMetric =
+          lbSort === "hearts"
+            ? `❤️ ${s.upvotes}`
+            : lbSort === "winrate"
+              ? (wr !== null ? `${wr}% WR` : "—")
+              : `${total} pts`;
+        const secondaryMetric =
+          `${s.upvotes} ❤️ · ${wr !== null ? `${s.wins}W-${s.losses}L (${wr}%)` : "No battles"}`;
         metrics.innerHTML = `
-          <div class="rank-score">${total} ${total === 1 ? "vote" : "votes"}</div>
-          <div class="rank-wr">${wr !== null ? `${wr}% (${s.wins}W-${s.losses}L)` : "No battles yet"}</div>
+          <div class="rank-score">${primaryMetric}</div>
+          <div class="rank-wr">${secondaryMetric}</div>
         `;
         row.appendChild(metrics);
 
@@ -2222,6 +2267,14 @@
       if (!p) return;
       lbCat = p.dataset.lbcat;
       document.querySelectorAll("#lbCatGroup .pill").forEach(x => x.classList.toggle("active", x === p));
+      renderLeaderboard();
+    });
+
+    document.getElementById("lbSortGroup").addEventListener("click", (e) => {
+      const p = e.target.closest(".pill");
+      if (!p) return;
+      lbSort = p.dataset.lbsort;
+      document.querySelectorAll("#lbSortGroup .pill").forEach(x => x.classList.toggle("active", x === p));
       renderLeaderboard();
     });
 
